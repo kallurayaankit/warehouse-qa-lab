@@ -1,0 +1,37 @@
+{
+  "status": "FAIL",
+  "published": false,
+  "checks": {
+    "null_or_invalid_fields": 0,
+    "duplicate_keys": 0,
+    "referential_integrity": 0,
+    "financial_balance": 1,
+    "rejected_rows": 1,
+    "empty_sources": 0,
+    "row_accounting": 0
+  },
+  "rejections": [
+    {
+      "source": "invoices",
+      "csv_line": 2,
+      "rule": "invoice_balance"
+    }
+  ],
+  "counts": {
+    "customers": {
+      "raw": 3,
+      "accepted": 3,
+      "rejected": 0
+    },
+    "orders": {
+      "raw": 6,
+      "accepted": 6,
+      "rejected": 0
+    },
+    "invoices": {
+      "raw": 6,
+      "accepted": 5,
+      "rejected": 1
+    }
+  }
+}

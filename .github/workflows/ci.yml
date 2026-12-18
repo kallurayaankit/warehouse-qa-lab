@@ -1,0 +1,39 @@
+name: Warehouse QA
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+      - name: CLI integration suite
+        run: python -m pytest -q
+      - name: Build and validate synthetic warehouse
+        run: |
+          python -m warehouse generate
+          python -m warehouse run
+      - name: Prove the bad-data gate
+        shell: bash
+        run: |
+          python -m warehouse generate --output build/bad --inject balance
+          set +e
+          python -m warehouse run --input build/bad --db build/bad.duckdb --report build/bad-report.json
+          status=$?
+          set -e
+          test "$status" -eq 1
+          python -c "import json; r=json.load(open('build/bad-report.json')); assert r['published'] is False; assert r['checks']['financial_balance'] == 1"
+      - name: Retain quality reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-reports
+          path: build/*report.json

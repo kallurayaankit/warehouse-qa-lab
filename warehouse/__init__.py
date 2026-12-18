@@ -1,0 +1,1 @@
+"""Independent synthetic warehouse quality lab."""

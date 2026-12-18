@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "published": true,
+  "checks": {
+    "null_or_invalid_fields": 0,
+    "duplicate_keys": 0,
+    "referential_integrity": 0,
+    "financial_balance": 0,
+    "rejected_rows": 0,
+    "empty_sources": 0,
+    "row_accounting": 0,
+    "mart_row_counts": 0,
+    "mart_null_keys": 0,
+    "mart_duplicate_keys": 0,
+    "mart_referential_integrity": 0,
+    "mart_financial_reconciliation": 0
+  },
+  "rejections": [],
+  "counts": {
+    "customers": {
+      "raw": 3,
+      "accepted": 3,
+      "rejected": 0
+    },
+    "orders": {
+      "raw": 6,
+      "accepted": 6,
+      "rejected": 0
+    },
+    "invoices": {
+      "raw": 6,
+      "accepted": 6,
+      "rejected": 0
+    }
+  },
+  "totals_cents": {
+    "billed": 44548,
+    "paid": 38774,
+    "outstanding": 5774
+  }
+}
