@@ -103,7 +103,7 @@ The valid snapshot totals are **44,548 billed cents**, **38,774 paid cents**, an
 ## Inspect the warehouse
 
 ```sh
-python -c "import duckdb; c=duckdb.connect('build/warehouse.duckdb',read_only=True); print(c.sql('SELECT * FROM mart.daily_billing ORDER BY full_date, segment'))"
+python -c "import duckdb; c=duckdb.connect('build/warehouse.duckdb',read_only=True); print(c.execute('SELECT * FROM mart.daily_billing ORDER BY full_date, segment').fetchall())"
 ```
 
 ## Tests and CI
